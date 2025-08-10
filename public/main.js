@@ -1,13 +1,13 @@
 // public/main.js
 async function fetchNumberFact(number, type) {
-  const url = `http://numbersapi.com/${number}/${type}?json`;
+  const url = `https://numbersapi.com/${number}/${type}?json`;
   const res = await fetch(url);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return await res.json();
 }
 
 async function fetchDateFact(month, day) {
-  const url = `http://numbersapi.com/${month}/${day}/date?json`;
+  const url = `https://numbersapi.com/${month}/${day}/date?json`;
   const res = await fetch(url);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return await res.json();
