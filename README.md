@@ -4,7 +4,7 @@ A simple and elegant web application that fetches fascinating facts about number
 
 ## 🚀 Live Demo
 
-**[Try it live here!](https://numbersapi-demo.herokuapp.com/)** *(Replace with your actual deployment URL)*
+**[Try it live here!](https://jockeys97.github.io/NumbersAPI/public/)**
 
 ## ✨ Features
 
