@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NumbersAPI Demo</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>NumbersAPI Demo</h1>
+    <p class="muted">Curiosità su numeri, anni e date • Proxy locale via Express</p>
+
+    <section class="card">
+      <h2>Fatto su un numero</h2>
+      <div class="row">
+        <label>Numero</label>
+        <input id="num" type="number" placeholder="es. 42" value="42" />
+      </div>
+      <div class="row">
+        <label>Tipo</label>
+        <select id="type">
+          <option value="trivia">trivia</option>
+          <option value="math">math</option>
+          <option value="year">year</option>
+        </select>
+      </div>
+      <button id="btn-number">Cerca</button>
+      <pre id="result-number" class="result"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Fatto sulla data di oggi</h2>
+      <button id="btn-today">Mostra</button>
+      <pre id="result-today" class="result"></pre>
+    </section>
+
+    <footer class="muted">
+      <p>Tip: puoi chiamare l'API anche in batch dal server (estensione esercizio).</p>
+    </footer>
+  </main>
+
+  <script src="./main.js"></script>
+</body>
+</html>

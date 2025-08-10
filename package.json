@@ -1,0 +1,19 @@
+{
+  "name": "numbersapi-vscode",
+  "version": "1.0.0",
+  "description": "Tiny demo app using NumbersAPI via a local proxy server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "numbersapi",
+    "demo",
+    "express"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
