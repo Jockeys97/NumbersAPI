@@ -1,13 +1,21 @@
 // public/main.js
 async function fetchNumberFact(number, type) {
-  const url = `https://numbersapi.com/${number}/${type}?json`;
+  // Using a CORS proxy to access the HTTP-only Numbers API from HTTPS GitHub Pages
+  const proxyUrl = 'https://api.allorigins.win/raw?url=';
+  const apiUrl = `http://numbersapi.com/${encodeURIComponent(number)}/${encodeURIComponent(type)}?json`;
+  const url = proxyUrl + encodeURIComponent(apiUrl);
+  
   const res = await fetch(url);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return await res.json();
 }
 
 async function fetchDateFact(month, day) {
-  const url = `https://numbersapi.com/${month}/${day}/date?json`;
+  // Using a CORS proxy to access the HTTP-only Numbers API from HTTPS GitHub Pages  
+  const proxyUrl = 'https://api.allorigins.win/raw?url=';
+  const apiUrl = `http://numbersapi.com/${month}/${day}/date?json`;
+  const url = proxyUrl + encodeURIComponent(apiUrl);
+  
   const res = await fetch(url);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return await res.json();
@@ -20,7 +28,7 @@ document.getElementById('btn-number').addEventListener('click', async () => {
   out.textContent = 'Loading...';
   try {
     const data = await fetchNumberFact(n, type);
-    out.textContent = `[${data.text}]`;
+    out.textContent = data.text;
   } catch (e) {
     out.textContent = 'Error: ' + e.message;
   }
@@ -34,7 +42,7 @@ document.getElementById('btn-today').addEventListener('click', async () => {
   out.textContent = 'Loading...';
   try {
     const data = await fetchDateFact(m, d);
-    out.textContent = `${data.text}`;
+    out.textContent = data.text;
   } catch (e) {
     out.textContent = 'Error: ' + e.message;
   }
